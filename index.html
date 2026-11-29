@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pingwin Aktualizator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h2>🐧 Pingwin</h2>
+      <nav>
+        <button onclick="showPage('home')">🏠 Panel główny</button>
+        <button onclick="showPage('mods')">🧩 Baza modów</button>
+        <button onclick="showPage('library')">📦 Moje mody</button>
+        <button onclick="showPage('settings')">⚙️ Ustawienia</button>
+      </nav>
+    </aside>
+
+    <main>
+      <header>
+        <h1>Pingwin Aktualizator</h1>
+        <p>Twój pomocnik w aktualizowaniu modów Minecraft</p>
+      </header>
+
+      <section id="home" class="page">
+        <h2>Witaj w Pingwin Aktualizatorze!</h2>
+        <p>Wybierz wersję Minecraft i loader, aby rozpocząć.</p>
+      </section>
+
+      <section id="mods" class="page hidden">
+        <h2>Baza modów</h2>
+        <input id="search" placeholder="Szukaj moda...">
+        <button onclick="searchMods()">Szukaj</button>
+        <div id="results"></div>
+      </section>
+
+      <section id="library" class="page hidden">
+        <h2>Moje mody</h2>
+        <input type="file" id="modFiles" multiple accept=".jar">
+        <div id="fileList"></div>
+      </section>
+
+      <section id="settings" class="page hidden">
+        <h2>Ustawienia</h2>
+        <p>Wygląd: neonowy</p>
+        <p>Loader: Fabric</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
