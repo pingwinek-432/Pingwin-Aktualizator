@@ -170,3 +170,73 @@ document.getElementById("modFiles").addEventListener("change", function() {
 });
 
 console.log("🐧 Pingwin Aktualizator uruchomiony!");
+
+// Instalacja najnowszego Pingwin Moda bezpośrednio do folderu mods.
+// Działa w przeglądarkach obsługujących File System Access API (np. Chrome).
+const installButton = document.getElementById("installPingwinMod");
+const installStatus = document.getElementById("installStatus");
+const PINGWIN_JAR_URL = "https://raw.githubusercontent.com/pingwinek-432/Pingwin-Aktualizator/main/downloads/pingwin-mod.jar";
+const PINGWIN_JAR_NAME = "pingwin-mod.jar";
+
+if (installButton) {
+  installButton.addEventListener("click", installLatestPingwinMod);
+}
+
+async function installLatestPingwinMod() {
+  if (!("showDirectoryPicker" in window)) {
+    installStatus.textContent = "Ta przeglądarka nie obsługuje bezpośredniej instalacji. Otwórz stronę w Google Chrome.";
+    return;
+  }
+
+  let modsDirectory;
+  try {
+    // Picker musi zostać wywołany bezpośrednio po kliknięciu użytkownika.
+    modsDirectory = await window.showDirectoryPicker({ mode: "readwrite" });
+  } catch (error) {
+    if (error.name === "AbortError") {
+      installStatus.textContent = "Anulowano wybór folderu.";
+      return;
+    }
+    installStatus.textContent = "Nie udało się uzyskać dostępu do folderu.";
+    return;
+  }
+
+  installButton.disabled = true;
+  installStatus.textContent = "🐧 Pobieram najnowszy plik moda...";
+
+  try {
+    const response = await fetch(PINGWIN_JAR_URL, { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error("Nie znaleziono opublikowanego pliku JAR. Uruchom najpierw Build Pingwin Mod.");
+    }
+    const newJar = await response.blob();
+
+    // Jeśli plik już istnieje, zachowaj jego kopię pod osobną nazwą.
+    let backupMessage = "Nie było poprzedniej wersji do skopiowania.";
+    try {
+      const oldHandle = await modsDirectory.getFileHandle(PINGWIN_JAR_NAME);
+      const oldFile = await oldHandle.getFile();
+      const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+      const backupName = "pingwin-mod-backup-" + stamp + ".jar";
+      const backupHandle = await modsDirectory.getFileHandle(backupName, { create: true });
+      const backupWriter = await backupHandle.createWritable();
+      await backupWriter.write(oldFile);
+      await backupWriter.close();
+      backupMessage = "Kopia poprzedniej wersji: " + backupName;
+    } catch (error) {
+      if (error.name !== "NotFoundError") throw error;
+    }
+
+    const jarHandle = await modsDirectory.getFileHandle(PINGWIN_JAR_NAME, { create: true });
+    const writer = await jarHandle.createWritable();
+    await writer.write(newJar);
+    await writer.close();
+
+    installStatus.textContent = "✅ Zainstalowano " + PINGWIN_JAR_NAME + ". " + backupMessage;
+  } catch (error) {
+    console.error(error);
+    installStatus.textContent = "❌ Instalacja nie powiodła się: " + error.message;
+  } finally {
+    installButton.disabled = false;
+  }
+}
