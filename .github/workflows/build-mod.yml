@@ -62,5 +62,5 @@ jobs:
             echo "Plik JAR nie zmienił się — pomijam commit."
           else
             git commit -m "Publish latest Pingwin Mod JAR"
-            git push
+            git push origin HEAD:main
           fi
