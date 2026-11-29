@@ -1,0 +1,163 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #090b16;
+  color: #f0f3ff;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 245px;
+  padding: 25px 16px;
+  background: #111426;
+  border-right: 1px solid #292d50;
+}
+
+.sidebar h2 {
+  color: #58eaff;
+  margin-bottom: 35px;
+  text-align: center;
+  text-shadow: 0 0 12px #00d9ff;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+nav button {
+  background: #191d35;
+  border: 1px solid #30385f;
+  border-radius: 12px;
+  color: white;
+  padding: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+nav button:hover {
+  background: #29204b;
+  border-color: #b65cff;
+  box-shadow: 0 0 14px #9b4dff55;
+}
+
+main {
+  flex: 1;
+  padding: 35px;
+  min-width: 0;
+}
+
+header {
+  background: linear-gradient(120deg, #171b38, #25204a);
+  border: 1px solid #5542a0;
+  border-radius: 20px;
+  padding: 28px;
+  margin-bottom: 25px;
+  box-shadow: 0 0 25px #824dff22;
+}
+
+header h1 {
+  color: #bda0ff;
+  margin-bottom: 10px;
+  text-shadow: 0 0 12px #8b5cff;
+}
+
+header p {
+  color: #aeb8d8;
+}
+
+.page {
+  background: #111629;
+  border: 1px solid #303b61;
+  border-radius: 18px;
+  padding: 28px;
+  min-height: 250px;
+}
+
+.page h2 {
+  color: #65eaff;
+  margin-bottom: 18px;
+}
+
+.page p {
+  color: #b9c3df;
+  line-height: 1.7;
+}
+
+.hidden {
+  display: none;
+}
+
+input {
+  background: #090e20;
+  color: white;
+  border: 1px solid #3b4c78;
+  border-radius: 10px;
+  padding: 13px;
+  margin: 12px 8px 12px 0;
+  max-width: 100%;
+}
+
+input:focus {
+  outline: none;
+  border-color: #62eaff;
+  box-shadow: 0 0 12px #36dfff55;
+}
+
+.page button {
+  background: linear-gradient(120deg, #744bff, #a34dff);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.page button:hover {
+  box-shadow: 0 0 16px #a34dff88;
+}
+
+#results,
+#fileList {
+  margin-top: 20px;
+  display: grid;
+  gap: 12px;
+}
+
+@media (max-width: 700px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #292d50;
+  }
+
+  nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  nav button {
+    flex: 1;
+  }
+
+  main {
+    padding: 16px;
+  }
+}
