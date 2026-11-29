@@ -53,14 +53,24 @@ jobs:
       - name: Publish latest mod for the updater
         shell: bash
         run: |
-          mkdir -p downloads
-          cp dist/*.jar downloads/pingwin-mod.jar
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add downloads/pingwin-mod.jar
-          if git diff --cached --quiet; then
-            echo "Plik JAR nie zmienił się — pomijam commit."
-          else
+          # Ponawiaj na najnowszym main, jeśli gałąź zmieni się podczas publikacji.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git checkout -B publish-jar origin/main
+            mkdir -p downloads
+            cp "$GITHUB_WORKSPACE"/dist/*.jar downloads/pingwin-mod.jar
+            git add downloads/pingwin-mod.jar
+            if git diff --cached --quiet; then
+              echo "Plik JAR nie zmienił się — pomijam commit."
+              exit 0
+            fi
             git commit -m "Publish latest Pingwin Mod JAR"
-            git push origin HEAD:main
-          fi
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Gałąź main zmieniła się w trakcie publikacji. Ponawiam próbę..."
+          done
+          echo "Nie udało się opublikować JAR po 3 próbach."
+          exit 1
