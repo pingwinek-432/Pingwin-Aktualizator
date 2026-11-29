@@ -161,3 +161,30 @@ input:focus {
     padding: 16px;
   }
 }
+
+.installer {
+  margin-top: 24px;
+  padding: 20px;
+  background: #191f38;
+  border: 1px solid #5542a0;
+  border-radius: 14px;
+}
+.installer h3 {
+  color: #bda0ff;
+  margin-bottom: 10px;
+}
+.installer button {
+  margin: 14px 0;
+}
+.installer small {
+  display: block;
+  color: #9da9cc;
+  line-height: 1.5;
+}
+#installStatus {
+  margin: 8px 0;
+}
+.installer button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
