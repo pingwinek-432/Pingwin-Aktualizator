@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "pingwinmod",
+  "version": "${version}",
+  "name": "Pingwin Mod",
+  "description": "A starter template for mods created with Pingwin-Aktualizator.",
+  "authors": ["Pingwin"],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "pl.pingwin.PingwinMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
